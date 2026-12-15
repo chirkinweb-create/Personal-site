@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дизайн и разработка продуктов для бизнеса</title>
+  <meta name="description" content="Никита — дизайн и разработка продуктов для бизнеса: UX, UI и AI. Проектирую интерфейсы и довожу их до работающего продукта.">
+  <meta name="theme-color" content="#fdfdfb">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Дизайн и разработка продуктов для бизнеса">
+  <meta property="og:description" content="Проектирую интерфейсы и довожу их до работающего продукта: UX, UI и AI.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#top" aria-label="На главную">
+      <svg viewBox="0 0 162 94" fill="currentColor" aria-hidden="true">
+        <path d="M5.65 0 85.93 79.65V0H162v8H93.93v77.25H162v8H88.28L8 13.6V93.5H0V0h5.65Z" />
+      </svg>
+    </a>
+    <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <nav id="menu" class="nav">
+      <a href="#about">обо мне</a>
+      <a href="#work">работы</a>
+      <a href="#process">процесс</a>
+      <a href="#contact">контакты</a>
+    </nav>
+  </header>
+
+  <main id="top" class="hero">
+    <ul class="tags">
+      <li>UX</li>
+      <li>UI</li>
+      <li>AI</li>
+    </ul>
+    <h1 class="hero-title"><span class="line">Дизайн и&nbsp;разработка</span> <span class="line">продуктов для&nbsp;бизнеса</span></h1>
+    <div class="hero-actions">
+      <a class="btn" href="#contact"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>Обсудить проект</span></a>
+      <a class="btn" href="#work"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" /></svg>Смотреть работы</span></a>
+    </div>
+  </main>
+
+  <section id="about" class="intro" data-reveal>
+    <div class="intro-sticky">
+      <div class="intro-inner">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>Обо мне</span>
+        <h2 class="intro-title" data-reveal-text>Привет, я <img class="intro-avatar" src="assets/avatar.svg" alt=""> Никита. Проектирую интерфейсы <img class="intro-shot" src="assets/work.svg" alt=""> и&nbsp;довожу их до&nbsp;работающего продукта</h2>
+        <p class="intro-sub" data-reveal-after>Закрываю полный цикл запуска: нахожу сильную подачу продукта, проектирую интерфейс и&nbsp;собираю фронтенд с&nbsp;бэкендом через AI‑агентов. Один специалист вместо связки из&nbsp;маркетолога, дизайнера и&nbsp;разработчиков</p>
+        <div class="roles" data-roles>
+          <div class="role-slot">
+            <button type="button" class="role is-active" aria-expanded="true">
+              <span class="role-media" aria-hidden="true"></span>
+              <span class="role-body">
+                <span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6" /><circle cx="11" cy="11" r="2" /></svg></span>
+                <span class="role-title">Дизайнер</span>
+                <span class="role-text">Исследование, прототипы, интерфейс и&nbsp;визуальный язык</span>
+              </span>
+            </button>
+          </div>
+          <div class="role-slot" style="--reveal-delay: 110ms">
+            <button type="button" class="role" aria-expanded="false">
+              <span class="role-media" aria-hidden="true"></span>
+              <span class="role-body">
+                <span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></svg></span>
+                <span class="role-title">AI-инженер</span>
+                <span class="role-text">Полная сборка сервиса в&nbsp;коде: фронтенд, бэкенд и&nbsp;логика</span>
+              </span>
+            </button>
+          </div>
+          <div class="role-slot" style="--reveal-delay: 220ms">
+            <button type="button" class="role" aria-expanded="false">
+              <span class="role-media" aria-hidden="true"></span>
+              <span class="role-body">
+                <span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg></span>
+                <span class="role-title">Маркетолог</span>
+                <span class="role-text">Ценность продукта, смыслы и&nbsp;точки продаж</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-track" data-reveal-track aria-hidden="true"></div>
+  </section>
+
+  <section id="work" class="works">
+    <div class="works-inner">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" /></svg>Примеры работ</span>
+      <h2 class="works-title">Работы, за&nbsp;которыми стоит процесс, идеи и&nbsp;продуманные решения</h2>
+      <div class="works-grid">
+        <a class="work" href="#">
+          <div class="work-media">
+            <div class="work-panel">
+              <span class="work-client"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Клиент 01</span>
+              <span class="work-title">Заголовок проекта: какую задачу решал и&nbsp;что изменилось для&nbsp;бизнеса</span>
+              <ul class="work-tags"><li>UX</li><li>UI</li><li>Фронтенд</li></ul>
+            </div>
+          </div>
+        </a>
+        <a class="work" href="#">
+          <div class="work-media">
+            <div class="work-panel">
+              <span class="work-client"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Клиент 02</span>
+              <span class="work-title">Заголовок проекта: какую задачу решал и&nbsp;что изменилось для&nbsp;бизнеса</span>
+              <ul class="work-tags"><li>AI-агенты</li><li>Бэкенд</li></ul>
+            </div>
+          </div>
+        </a>
+        <a class="work" href="#">
+          <div class="work-media">
+            <div class="work-panel">
+              <span class="work-client"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Клиент 03</span>
+              <span class="work-title">Заголовок проекта: какую задачу решал и&nbsp;что изменилось для&nbsp;бизнеса</span>
+              <ul class="work-tags"><li>Веб-дизайн</li><li>Фронтенд</li></ul>
+            </div>
+          </div>
+        </a>
+        <a class="work" href="#">
+          <div class="work-media">
+            <div class="work-panel">
+              <span class="work-client"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Клиент 04</span>
+              <span class="work-title">Заголовок проекта: какую задачу решал и&nbsp;что изменилось для&nbsp;бизнеса</span>
+              <ul class="work-tags"><li>Маркетинг</li><li>UI</li><li>AI</li></ul>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process" data-process>
+    <div class="process-inner">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10a3 3 0 0 1 0 6H10a3 3 0 0 0 0 6h10" /><circle cx="4" cy="6" r="1" /><circle cx="20" cy="18" r="1" /></svg>Процесс работы</span>
+      <h2 class="process-title">Понятный процесс работы&nbsp;— от&nbsp;задачи до&nbsp;готового результата</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-head"><span class="step-tag">брифинг</span><span class="step-num" aria-hidden="true">01</span></div>
+          <p class="step-text">Провожу с&nbsp;вами короткое интервью, в&nbsp;ходе которого фиксирую задачи и&nbsp;составляю подробное&nbsp;ТЗ</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-tag">анализ</span><span class="step-num" aria-hidden="true">02</span></div>
+          <p class="step-text">Изучаю нишу, целевую аудиторию и&nbsp;конкурентов, провожу UX-&#8288;исследование и&nbsp;подбираю референсы</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-tag">прототип</span><span class="step-num" aria-hidden="true">03</span></div>
+          <p class="step-text">Проектирую структуру сайта или&nbsp;приложения, продумываю сценарии и&nbsp;собираю прототип ключевых экранов</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-tag">дизайн</span><span class="step-num" aria-hidden="true">04</span></div>
+          <p class="step-text">Презентую концепцию главной страницы, аргументирую решения, после согласования отрисовываю остальные экраны и&nbsp;адаптивы</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-tag">сборка</span><span class="step-num" aria-hidden="true">05</span></div>
+          <p class="step-text">Реализую проект в&nbsp;коде на&nbsp;базе AI-&#8288;инструментов: поднимаю фронтенд, бэкенд и&nbsp;логику. Вы&nbsp;получаете живой сервис, готовый к&nbsp;реальным пользователям</p>
+        </li>
+        <li class="step">
+          <div class="step-head"><span class="step-tag">запуск</span><span class="step-num" aria-hidden="true">06</span></div>
+          <p class="step-text">Провожу финальную настройку перед стартом: SEO-&#8288;теги, метрики, привязка домена и&nbsp;хостинга. После запуска передаю вам весь код и&nbsp;права на&nbsp;проект</p>
+        </li>
+      </ol>
+      <svg class="steps-line" aria-hidden="true"><path class="steps-track" /><path class="steps-progress" /><circle class="steps-end" r="4" /><circle class="steps-head" r="4" /></svg>
+    </div>
+  </section>
+
+  <footer id="contact" class="contact" data-contact>
+    <div class="contact-card">
+      <div class="contact-top">
+        <div class="contact-group">
+          <span class="chip chip-inverse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>Контакты</span>
+          <div class="contact-actions">
+            <a class="btn btn-inverse" href="#" target="_blank" rel="noopener"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19.7 4.3-6 17-3.4-7.7-7.6-3.4zM19.7 4.3l-9.4 9.3" /></svg>Telegram</span></a>
+            <a class="btn btn-inverse" href="#" target="_blank" rel="noopener"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.11 20.93c-1.77 0-2.59-.26-4.02-1.29-.9 1.16-3.77 2.07-3.89 .52 0-1.17-.26-2.15-.55-3.23-.35-1.33-.74-2.8-.74-4.94 0-5.11 4.19-8.95 9.16-8.95 4.97 0 8.86 4.03 8.86 9 .02 4.89-3.93 8.87-8.82 8.89zM12.18 7.45c-2.42-.12-4.3 1.55-4.72 4.17-.34 2.17 .27 4.82 .79 4.96 .25 .06 .88-.45 1.27-.84a4.48 4.48 0 0 0 2.19 .78c2.51 .12 4.65-1.79 4.82-4.29 .1-2.51-1.83-4.63-4.34-4.78z" /></svg>MAX</span></a>
+            <a class="btn btn-inverse" href="#" target="_blank" rel="noopener"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.8 17.9h-3.6A7.2 7.2 0 0 1 3 10.7V6.2h3.6v4.5a3.6 3.6 0 0 0 3.6 3.6V6.2h3.6v4a4 4 0 0 0 3.6-4H21l-.3 1.5a6.2 6.2 0 0 1-3.3 4.3 4.8 4.8 0 0 1 3.2 3.7l.4 2.2h-3.6a4 4 0 0 0-3.6-4z" /></svg>ВКонтакте</span></a>
+            <a class="btn btn-inverse" href="mailto:hello@example.com"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m21 7.5-9 5.5-9-5.5" /></svg>Почта</span></a>
+          </div>
+        </div>
+        <div class="contact-group">
+          <span class="chip chip-inverse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>Соцсети</span>
+          <div class="contact-actions">
+            <a class="btn btn-icon btn-inverse" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="12" cy="12" r="3.5" /><path d="M17 7v.01" /></svg></span></a>
+            <a class="btn btn-icon btn-inverse" href="#" target="_blank" rel="noopener" aria-label="Telegram-канал" title="Telegram-канал"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19.7 4.3-6 17-3.4-7.7-7.6-3.4zM19.7 4.3l-9.4 9.3" /></svg></span></a>
+            <a class="btn btn-icon btn-inverse" href="#" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6h4.5a3 3 0 0 1 0 6 3 3 0 0 1 0 6zM3 12h4.5M14 13h7a3.5 3.5 0 0 0-7 0v2a3.5 3.5 0 0 0 6.6 1M16 6h3" /></svg></span></a>
+            <a class="btn btn-icon btn-inverse" href="#" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0-4 0" /></svg></span></a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-bottom">
+        <h2 class="contact-title"><span class="line">Есть проект?</span> <span class="line">Давайте обсудим<span class="contact-dock" data-dock></span></span></h2>
+        <div class="contact-footer">
+          <nav class="contact-links">
+            <a href="#about">обо мне</a>
+            <a href="#work">работы</a>
+            <a href="#process">процесс</a>
+          </nav>
+          <span class="contact-copy">© 2026</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="scroll-nav">
+    <button type="button" class="btn btn-icon" data-scroll="top" aria-label="Наверх"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></span></button>
+    <button type="button" class="btn btn-icon" data-scroll="bottom" aria-label="Вниз"><span class="btn-label"><svg class="btn-lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7" /></svg></span></button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

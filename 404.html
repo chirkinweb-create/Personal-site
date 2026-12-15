@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Страница не найдена</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdfdfb;
+      --ink: #252525;
+      --muted: rgba(37, 37, 37, 0.66);
+      --line: rgba(37, 37, 37, 0.22);
+      --gutter: 40px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: var(--gutter);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .code {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: clamp(36px, calc(22px + 4.27vw), 104px);
+      font-weight: 500;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      height: 52px;
+      margin-top: 22px;
+      padding: 0 32px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 350ms var(--ease), background-color 350ms var(--ease), border-color 350ms var(--ease);
+    }
+
+    a:hover,
+    a:focus-visible {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --gutter: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <p class="code">ОШИБКА 404</p>
+  <h1>Такой страницы нет</h1>
+  <a class="home" href="/">Вернуться на главную</a>
+  <script>
+    (async () => {
+      const segment = location.pathname.split("/")[1];
+      if (!segment) return;
+      const base = `/${segment}/`;
+      try {
+        const res = await fetch(`${base}favicon.svg`, { method: "HEAD" });
+        if (res.ok) document.querySelector(".home").href = base;
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
