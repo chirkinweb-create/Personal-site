@@ -20,6 +20,7 @@
   --radius-icon: 12px;
   --text-title: clamp(22px, 2.4vw, 34px);
   --text-card-title: clamp(15px, 1.2vw, 17px);
+  --text-banner: clamp(22px, calc(14px + 1.9vw), 40px);
   --tag-height: 22px;
   --radius-panel: 12px;
   --panel-inset: 12px;
@@ -27,6 +28,12 @@
   --panel-depth: 40px;
   --work-min-height: 300px;
   --placeholder: rgba(37, 37, 37, 0.08);
+  --warm-scrim: rgba(253, 248, 246, 0.9);
+  --dur-drift: 18s;
+  --sky-blue: #8fc3dc;
+  --sky-lilac: #d6b4f0;
+  --sky-pink: #f6bfd6;
+  --sky-peach: #f8cfae;
   --chip: rgba(37, 37, 37, 0.06);
   --chip-height: 32px;
   --dur-reveal: 700ms;
@@ -62,7 +69,6 @@
   --contact-scale: 0.7;
   --radius-contact: 80px;
   --text-contact: clamp(42px, 8.8vw, 148px);
-  --contact-descent: 0.24em;
 }
 
 *,
@@ -452,8 +458,132 @@ a {
   opacity: 1;
 }
 
+.role-media--hands {
+  overflow: hidden;
+}
+
+/* Руки и символы — неподвижная картинка. Поверх неё двигается только фон: чистая копия фона без рук
+   и пастельные пятна, а маска вырезает в этом слое руки и символы. */
+.hands,
+.hands-bg,
+.hands-bg-plate,
+.hands-bg-blobs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hands,
+.hands-bg-plate {
+  object-fit: cover;
+}
+
+.hands-bg {
+  -webkit-mask: url("assets/ai-hands-mask.webp") center / cover no-repeat;
+  mask: url("assets/ai-hands-mask.webp") center / cover no-repeat;
+}
+
+.hands-bg-plate {
+  transform: scale(1.06);
+}
+
+.hands-bg-blobs {
+  inset: -30%;
+  width: auto;
+  height: auto;
+  background:
+    radial-gradient(22% 26% at 24% 30%, var(--sky-lilac), transparent 70%),
+    radial-gradient(26% 24% at 70% 78%, var(--sky-pink), transparent 70%),
+    radial-gradient(24% 22% at 36% 76%, var(--sky-peach), transparent 70%),
+    radial-gradient(28% 26% at 76% 30%, var(--sky-blue), transparent 70%);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hands-bg-plate {
+    animation: plate-drift var(--dur-drift) ease-in-out infinite alternate;
+  }
+
+  .hands-bg-blobs {
+    animation: drift var(--dur-drift) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes plate-drift {
+  to {
+    transform: scale(1.06) translate(-2.5%, 1.5%);
+  }
+}
+
+/* Дизайнер и Маркетолог: неподвижное фото, двигается только зерно. */
+.role-media--leaf {
+  overflow: hidden;
+}
+
+.leaf {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.role-media--hands::after,
+.role-media--leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--warm-scrim) 0%, transparent 48%);
+}
+
+.role-grain {
+  position: absolute;
+  z-index: 1;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px;
+  opacity: 0.9;
+  mix-blend-mode: overlay;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .role-grain {
+    animation: grain 1s steps(1) infinite;
+  }
+}
+
+/* Зерно перескакивает в случайные точки — эффект живой плёнки. */
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -8%); }
+  20% { transform: translate(-12%, 4%); }
+  30% { transform: translate(6%, -14%); }
+  40% { transform: translate(-4%, 18%); }
+  50% { transform: translate(-14%, 8%); }
+  60% { transform: translate(12%, 0); }
+  70% { transform: translate(0, 12%); }
+  80% { transform: translate(3%, 22%); }
+  90% { transform: translate(-8%, 8%); }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: translate(7%, -5%) rotate(10deg) scale(1.08);
+  }
+
+  100% {
+    transform: translate(-6%, 6%) rotate(-8deg) scale(1.04);
+  }
+}
+
 .role-body {
   position: relative;
+  z-index: 2;
   width: min(100%, 330px);
   display: flex;
   flex-direction: column;
@@ -494,7 +624,7 @@ a {
   position: relative;
   z-index: 1;
   background: var(--bg);
-  padding: var(--section-gap) var(--gutter) 120px;
+  padding: var(--section-gap) var(--gutter);
 }
 
 .works-inner {
@@ -609,6 +739,38 @@ a {
   letter-spacing: var(--tracking-caption);
   line-height: 1;
   text-transform: uppercase;
+}
+
+.banner {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  padding: 0 var(--gutter) var(--section-gap);
+}
+
+.banner-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.works-banner {
+  padding: 60px;
+  border-radius: var(--radius-work);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: var(--text-banner);
+  font-weight: var(--weight-medium);
+  line-height: 1.25;
+}
+
+.works-banner-text {
+  display: block;
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+.works-banner-fade {
+  color: var(--on-ink-muted);
 }
 
 .work:focus-visible {
@@ -1108,8 +1270,8 @@ a {
     margin-top: 40px;
   }
 
-  .works {
-    padding-bottom: 80px;
+  .works-banner {
+    padding: 32px;
   }
 
   .works-grid {
@@ -1227,8 +1389,6 @@ a {
 }
 
 .contact-dock {
-  position: relative;
-  top: var(--contact-descent);
   display: inline-block;
 }
 
@@ -1301,4 +1461,41 @@ a {
   display: inline-block;
   text-align: center;
   white-space: nowrap;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--gutter);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--control-height);
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-button);
+  white-space: nowrap;
+  translate: -50% 0;
+  transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease), visibility var(--dur-base);
+}
+
+.toast svg {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.toast:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
 }

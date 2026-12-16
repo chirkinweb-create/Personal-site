@@ -441,3 +441,45 @@ document.querySelectorAll("[data-dock]").forEach((dock) => {
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
 });
+
+const toast = document.querySelector("[data-toast]");
+let toastTimer;
+
+function showToast(text) {
+  toast.querySelector("[data-toast-text]").textContent = text;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
+}
+
+// Запасной способ, если браузер не дал доступ к Clipboard API
+function copyFallback(text) {
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  field.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+  document.body.append(field);
+  field.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch {}
+  field.remove();
+  return ok;
+}
+
+document.querySelectorAll("[data-copy]").forEach((link) => {
+  link.addEventListener("click", async (event) => {
+    event.preventDefault();
+    const text = link.dataset.copy;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      ok = copyFallback(text);
+    }
+    if (ok) showToast("Почта скопирована");
+    else window.location.href = link.href;
+  });
+});
