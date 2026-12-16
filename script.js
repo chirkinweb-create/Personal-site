@@ -194,10 +194,73 @@ window.addEventListener(
   { passive: true }
 );
 
+// Переходы по якорям. Пока второй экран закреплён, страница прокручивается, а картинка стоит:
+// при переходе мимо него этот участок пропускается, иначе прокрутка будто застревает.
+const introSticky = secondScreen.querySelector(".intro-sticky");
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+let scrollFrame = 0;
+let skipTimer = 0;
+
+function cancelScroll() {
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = 0;
+}
+
+["wheel", "touchstart", "keydown"].forEach((type) => window.addEventListener(type, cancelScroll, { passive: true }));
+
+function smoothScrollTo(y) {
+  cancelScroll();
+  const start = window.scrollY;
+  const target = Math.min(document.documentElement.scrollHeight - window.innerHeight, Math.max(0, y));
+  if (reduceMotion) {
+    window.scrollTo({ top: target, behavior: "instant" });
+    return;
+  }
+
+  const pinStart = secondScreen.getBoundingClientRect().top + start;
+  const pinEnd = pinStart + secondScreen.offsetHeight - introSticky.offsetHeight;
+  const dir = Math.sign(target - start);
+  const lo = Math.min(start, target);
+  const hi = Math.max(start, target);
+  const from = Math.max(pinStart, lo);
+  const to = Math.min(pinEnd, hi);
+  const skip = to > from ? to - from : 0;
+  const cross = dir > 0 ? from - start : start - to;
+  const distance = hi - lo - skip;
+  const duration = Math.min(1100, 450 + distance * 0.12);
+  const t0 = performance.now();
+  let skipped = false;
+
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / duration);
+    const v = easeInOut(t) * distance;
+    const jump = skip && v >= cross;
+    if (jump && !skipped) {
+      skipped = true;
+      secondScreen.classList.add("is-skipping");
+      clearTimeout(skipTimer);
+      skipTimer = setTimeout(() => secondScreen.classList.remove("is-skipping"), 900);
+    }
+    window.scrollTo({ top: start + dir * (v + (jump ? skip : 0)), behavior: "instant" });
+    scrollFrame = t < 1 ? requestAnimationFrame(step) : 0;
+  };
+  scrollFrame = requestAnimationFrame(step);
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  const hash = link?.getAttribute("href");
+  if (!hash || hash === "#" || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  smoothScrollTo(target.getBoundingClientRect().top + window.scrollY);
+});
+
 document.querySelectorAll("[data-scroll]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    const top = btn.dataset.scroll === "top" ? 0 : document.documentElement.scrollHeight;
-    window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+    smoothScrollTo(btn.dataset.scroll === "top" ? 0 : document.documentElement.scrollHeight);
   });
 });
 

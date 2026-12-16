@@ -361,6 +361,10 @@ a {
   opacity: calc(var(--reveal-dim) + (1 - var(--reveal-dim)) * var(--p, 0));
 }
 
+.intro.is-skipping .reveal-item {
+  transition: opacity var(--dur-reveal) var(--ease);
+}
+
 .intro-avatar,
 .intro-shot {
   display: inline-block;
