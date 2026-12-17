@@ -353,7 +353,7 @@ a {
 .intro-title {
   font-size: var(--text-heading);
   font-weight: var(--weight-medium);
-  line-height: var(--leading-heading);
+  line-height: 1.28; /* выше общего: в строках стоят картинки */
   text-wrap: balance;
 }
 
@@ -368,19 +368,19 @@ a {
 .intro-avatar,
 .intro-shot {
   display: inline-block;
-  height: 0.9em;
-  vertical-align: -0.12em;
+  height: 1.1em;
+  vertical-align: -0.2em;
   object-fit: cover;
 }
 
 .intro-avatar {
-  width: 0.9em;
+  width: 1.1em;
   margin: 0 0.04em;
   border-radius: 50%;
 }
 
 .intro-shot {
-  width: 1.5em;
+  width: 1.8em;
   margin: 0 0.06em;
   border-radius: var(--radius-media);
   transform: rotate(-4deg);
