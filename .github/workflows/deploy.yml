@@ -28,7 +28,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html 404.html styles.css script.js favicon.svg assets _site/
+          cp -r index.html 404.html styles.css script.js favicon.svg robots.txt sitemap.xml assets _site/
 
       - uses: actions/upload-pages-artifact@v4
         with:
