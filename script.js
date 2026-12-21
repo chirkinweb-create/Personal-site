@@ -247,6 +247,9 @@ function smoothScrollTo(y) {
   scrollFrame = requestAnimationFrame(step);
 }
 
+const cleanUrl = location.pathname + location.search;
+if (location.hash === "#top") history.replaceState(null, "", cleanUrl);
+
 document.addEventListener("click", (event) => {
   const link = event.target.closest('a[href^="#"]');
   const hash = link?.getAttribute("href");
@@ -254,8 +257,10 @@ document.addEventListener("click", (event) => {
   const target = document.getElementById(hash.slice(1));
   if (!target) return;
   event.preventDefault();
-  if (location.hash !== hash) history.pushState(null, "", hash);
-  smoothScrollTo(target.getBoundingClientRect().top + window.scrollY);
+  const toTop = hash === "#top";
+  if (location.hash !== (toTop ? "" : hash)) history.pushState(null, "", toTop ? cleanUrl : hash);
+  // #top is sticky, so its rect always reads as "already here"
+  smoothScrollTo(toTop ? 0 : target.getBoundingClientRect().top + window.scrollY);
 });
 
 document.querySelectorAll("[data-scroll]").forEach((btn) => {
